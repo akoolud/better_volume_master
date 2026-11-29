@@ -1,3 +1,5 @@
+![Better Volume Master Extention](./ss vm/png)
+
 # Better Volume Master
 
 A free open-source volume master, stylish browser extension that lets you
