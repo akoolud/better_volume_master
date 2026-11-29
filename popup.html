@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volume Master</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <div class="brand-mark">VM</div>
+      <div>
+        <div class="eyebrow">AUDIO CONTROL</div>
+        <h1>Volume Master</h1>
+      </div>
+      <div class="live"><span></span> LIVE</div>
+    </header>
+
+    <section class="dial-section">
+      <div class="dial-wrap">
+        <svg class="dial" viewBox="0 0 240 240" aria-label="Volume control">
+          <defs>
+            <linearGradient id="track" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#29324c"/>
+              <stop offset="100%" stop-color="#151a2c"/>
+            </linearGradient>
+            <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#45f3ff"/>
+              <stop offset="55%" stop-color="#8b5cff"/>
+              <stop offset="100%" stop-color="#ff4fd8"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle class="track" cx="120" cy="120" r="94"/>
+          <circle class="progress" cx="120" cy="120" r="94"/>
+          <circle class="inner-ring" cx="120" cy="120" r="73"/>
+          <g id="knob" class="knob">
+            <circle class="knob-shadow" cx="120" cy="120" r="62"/>
+            <circle class="knob-face" cx="120" cy="120" r="57"/>
+            <path class="knob-highlight" d="M 86 83 A 50 50 0 0 1 153 79"/>
+            <circle class="knob-center" cx="120" cy="120" r="5"/>
+          </g>
+          <g id="indicator" filter="url(#glow)">
+            <circle cx="120" cy="26" r="6" fill="#45f3ff"/>
+          </g>
+        </svg>
+        <div class="readout">
+          <div id="percent">100<span>%</span></div>
+          <div class="sub-label">TAB VOLUME</div>
+        </div>
+      </div>
+      <div class="scale"><span>0%</span><span>350%</span><span>700%</span></div>
+    </section>
+
+    <section class="slider-row">
+      <label for="volume">GAIN</label>
+      <input id="volume" type="range" min="0" max="700" value="100" step="1">
+      <output id="gain">1.0×</output>
+    </section>
+
+    <div class="status" id="status">Click start to control this tab's audio</div>
+
+    <footer>
+      <button id="mute" class="secondary">MUTE</button>
+      <button id="reset" class="secondary">RESET</button>
+      <div class="connect-indicator" id="connect">CONNECTING<span>…</span></div>
+    </footer>
+    <p class="note">Amplifying above 100% may cause distortion.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
